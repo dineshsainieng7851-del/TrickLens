@@ -1,7 +1,7 @@
 # Progress Log
 
 > Running status of the project. Update at the end of every work session.
-> Current phase: **Phase 0 — Setup** (29 Dec → 31 Dec 2026).
+> Current phase: **Phase 2 — Labeling** (team) · Phases 1 and 3 (local) done early.
 
 ## Status snapshot
 
@@ -10,7 +10,7 @@
 | 0 Setup | 29–31 Dec 2026 | 🟡 in progress |
 | 1 Data + preprocessing | 1–7 Jan 2027 | 🟢 done early (29 Dec) — team to review labeling guide |
 | 2 Labeling | 5–14 Jan 2027 | 🟡 tooling + sheets ready; PT + DS to label |
-| 3 Warehouse + ETL | 8–18 Jan 2027 | ⚪ |
+| 3 Warehouse + ETL | 8–18 Jan 2027 | 🟢 local done early (29 Dec); Neon + GroundTruth load wait on Neon account / labels |
 | 4 Baselines | 12–20 Jan 2027 | ⚪ |
 | ⭐ Mid-term | 21–28 Jan 2027 | ⚪ |
 | 5 DistilBERT + category | 29 Jan–10 Feb 2027 | ⚪ |
@@ -33,6 +33,16 @@
 | Team members → roles (A Data & Warehouse / B Mining / C App & Report) | Annotators: PT (Pranjal Tyagi), DS (Dinesh Saini); roles TBD |
 
 ## Log (newest first)
+
+### 2026-12-29 — Phase 3 warehouse + ETL
+- `sql/01_schema.sql` star schema (6 dims + fact + `app_config`, `v_fact_best`, `v_fact_wide`), `sql/02_load.sql` (staging → dims → facts, reject report), `sql/03_olap_queries.sql` Q1–Q5, `sql/04_materialized_views.sql` (4 views for the app).
+- `etl/etl_pipeline.py`: COPY-based loads, incremental (ON CONFLICT, no-op updates skipped), `--replace` per model, validation with reject reasons, Neon demo sample (D-16), audit log `etl/etl_log.txt`. `etl/olap.py` → `docs/olap_results.md`.
+- `src/models_classic.py`: keyword `rule_baseline` + category mapping; `scripts/predict_rules.py` → 61,292 of 407,266 sentences flagged (15.0%).
+- Local full load: 1,967 sites, 407,266 terms + Rules facts in 1.0 min, 0 rejects, 186 MB; re-run inserts 0. OLAP queries 0.1–1.0 s.
+- No local PostgreSQL install yet → `pgserver` (PG 16.2 via pip) for tests + `scripts/local_pg.py` (D-18).
+- Tests: 90 passing (22 new warehouse tests on a real PG 16, incl. demo load, test-split-only model quality, constraints).
+- Finding: keyword Rules flag *more* on popular sites — confounded by T&C length (open issue #21).
+- **Waiting on:** Neon project (team) → `--load --demo`; labels → GroundTruth facts load automatically.
 
 ### 2026-12-29 — Phase 2 labeling tooling
 - `src/labeling.py` (assign, normalise/validate, kappa, review, splits, freeze), `src/label_sheet.py` (Excel sheets: dropdowns, Guide tab, red rows on contradictions), CLI `scripts/labeling.py sheets|check|review|freeze`.

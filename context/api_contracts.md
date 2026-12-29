@@ -38,8 +38,20 @@ annotators (e.g. DS+PT), resolved_in_review (bool), split (train|val|test)`
 `assignment.csv` (term_id, annotator, role) · `sheets/` blank · `filled/` completed sheets ·
 `review.csv` (disagreements + unsure, with `final_*` columns) · `agreement.json` (κ)
 
-### Predictions CSV (notebooks → ETL)
-`term_id, model_name, pred_label, pred_category, confidence, run_date (YYYY-MM-DD)`
+### Predictions file (notebooks → ETL)
+`data/processed/predictions_<Model>.parquet` (or `.csv`), `<Model>` ∈ `dim_model.model_name` (not GroundTruth).
+Columns: `term_id, pred_label (0/1), pred_category (exact category string), pred_type (type code e.g. PP2,
+nullable), confidence (0–1, nullable)`. The run date is the ETL run date. The ETL rejects with a reason (logged):
+duplicate/missing term_id, label not 0/1, unknown category, label↔category contradiction, type not in its
+category, confidence outside [0,1], term not in the loaded corpus.
+
+### Warehouse objects (sql/01_schema.sql, 04_materialized_views.sql)
+- Tables: `dim_website (… full_coverage)`, `dim_popularity (… sort_order)`, `dim_category (… type_code,
+  is_unfavorable)`, `dim_model`, `dim_term (… label_split)`, `dim_date`, `fact_term_detection`, `app_config`.
+- `app_config.best_model` = model the OLAP queries / app use (`Rules` until Phase 6).
+- Views: `v_fact_best` (facts of best model), `v_fact_wide` (all names resolved).
+- Materialized views read by the web app: `mv_band_prevalence`, `mv_category_counts`, `mv_site_summary`,
+  `mv_model_quality` (test split only). Refresh: `python -m etl.etl_pipeline --refresh`.
 
 ## 2. Allowed category values (exact strings)
 

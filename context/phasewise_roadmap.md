@@ -47,13 +47,15 @@ Legend: `FR`/`NFR` = requirement IDs from project.md §9. 👤 = needs a human (
 **Exit:** every sentence labeled; κ reported.
 
 ## Phase 3 — Warehouse + ETL · 8 → 18 Jan 2027 · FR7, FR13
-- [ ] `sql/01_schema.sql` (with fixes from open_issues.md #1–#3)
-- [ ] Seed rows: `dim_popularity` (5 bands), `dim_category` (categories + 22 types + severity), `dim_model`
-- [ ] `etl/etl_pipeline.py` (all functions in project.md §23.3) + CLI flags `--target local|neon --demo`
-- [ ] Load ground truth as model `GroundTruth`
-- [ ] `sql/02_load.sql` SQL equivalents; `etl/etl_log.txt` audit
-- [ ] `sql/03_olap_queries.sql` Q1–Q5 v1 (run on GroundTruth)
-- [ ] Run on local + Neon
+- [x] `sql/01_schema.sql` (with fixes from open_issues.md #1–#3, #10; D-6, D-15–D-17)
+- [x] Seed rows: `dim_popularity` (5 bands), `dim_category` (5 category rows + 23 types + severity), `dim_model`
+- [x] `etl/etl_pipeline.py` (all functions in project.md §23.3) + CLI `--load [--demo] [--reset] [--replace] --env`
+- [x] Rule baseline predictions as first model facts (`scripts/predict_rules.py`)
+- [ ] Load ground truth as model `GroundTruth` — code + tests done; runs automatically once `tricklabel_v1.csv` exists
+- [x] `sql/02_load.sql` SQL equivalents; `etl/etl_log.txt` audit
+- [x] `sql/03_olap_queries.sql` Q1–Q5 v1 (`python -m etl.olap` → `docs/olap_results.md`)
+- [x] Run on local (pgserver PG 16)
+- [ ] Run on Neon 👤 (create project, then `--load --demo --env DATABASE_URL_ADMIN`)
 **Exit:** row counts match; OLAP results sensible.
 
 ## Phase 4 — Baselines · 12 → 20 Jan 2027 · FR8

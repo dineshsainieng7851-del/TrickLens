@@ -86,7 +86,20 @@ Interpretation guide (Landis & Koch): <0.20 slight, 0.21–0.40 fair, 0.41–0.6
 | 50K-100K | | | | |
 | Not ranked | | | | |
 
-Paper's finding to compare: ~42% of shopping sites have ≥1 unfavorable term; more common on less popular sites.
+Paper's finding to compare: 42.06% of sites have ≥1 non-legal unfavorable term (§5.2).
+
+**Preliminary (Phase 3, keyword Rules — not a result, Rules over-flag):** full sample, 1,967 sites.
+
+| Band | Websites | With ≥1 flagged | % sites | % sentences flagged | Avg sentences/site |
+|---|---|---|---|---|---|
+| Top 1K | 21 | 20 | 95.2 | 16.15 | 548 |
+| 1K-10K | 144 | 130 | 90.3 | 16.69 | 312 |
+| 10K-50K | 623 | 544 | 87.3 | 15.40 | 242 |
+| 50K-100K | 621 | 528 | 85.0 | 14.47 | 177 |
+| Not ranked | 558 | 470 | 84.2 | 14.22 | 162 |
+
+Rules flag more on popular sites, but popular sites have much longer T&Cs, so "≥1 flagged" is confounded with
+length (open issue #21). Re-run with DistilBERT in Phase 6 and compare the per-sentence rate too.
 
 ## 8. RQ6 (optional) — India test set
 
@@ -105,5 +118,7 @@ See targets in [performance_review.md](performance_review.md) §1. Record measur
 | | `/api/stats` (Neon cold) | Vercel | | | < 5 s | |
 | | model.json size | — | | | < 5 MB | |
 | | DistilBERT batch_predict 100k | Colab T4 | total min: | | < 30 min | |
-| | ETL full load (local) | laptop | total min: | | — | |
+| 2026-12-29 | ETL full load (local, 407k terms, Rules facts) | laptop, pgserver PG 16 | total 1.0 min (incremental re-run 0.4 min) | | — | ✅ |
+| 2026-12-29 | OLAP Q1–Q5 on 407k facts (local) | laptop | 0.1–1.0 s per query | | — | ✅ |
+| 2026-12-29 | Local DB size (full sample, 1 model) | laptop | 186 MB | | — | — |
 | | Neon DB size | Neon | | | < 0.5 GB | |

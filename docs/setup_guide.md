@@ -42,6 +42,9 @@ Deep-learning packages (`requirements-dl.txt`) are only needed on Colab from Pha
 
 ## 3. Local PostgreSQL 16
 
+> No time to install yet? `python scripts/local_pg.py start` runs a throwaway PostgreSQL 16 from pip
+> (`pgserver`, in `requirements-dev.txt`). See [`warehouse_guide.md`](warehouse_guide.md) §1.
+
 1. Download the Windows installer from https://www.postgresql.org/download/windows/ (EDB installer, free).
 2. Install with default port **5432**; remember the `postgres` password; tick *Command Line Tools*.
 3. Add `C:\Program Files\PostgreSQL\16\bin` to PATH if `psql --version` doesn't work in a new terminal.
@@ -60,9 +63,10 @@ Deep-learning packages (`requirements-dl.txt`) are only needed on Colab from Pha
 
 1. Sign up at https://neon.tech → **New project** `tricklens`, Postgres 16+, region closest to India (e.g. Singapore).
 2. Create database `tricklens` (or rename the default).
-3. Dashboard → **Connect** → copy the **pooled** connection string (host contains `-pooler`).
+3. Dashboard → **Connect** → copy two connection strings: the **direct** one (for the ETL, which uses
+   COPY and creates views) and the **pooled** one (host contains `-pooler`, for the web app later).
 4. Share it with teammates privately (never in git, chat groups that are public, or notebooks).
-5. Test from your machine: put it in `.env` as `DATABASE_URL_ADMIN` and run
+5. Test from your machine: put the direct string in `.env` as `DATABASE_URL_ADMIN` and run
    ```powershell
    python -m etl.etl_pipeline --check --env DATABASE_URL_ADMIN
    ```

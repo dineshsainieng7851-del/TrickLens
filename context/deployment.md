@@ -35,9 +35,9 @@ Provide `.env.example` with placeholder values.
    ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO tricklens_ro;
    ```
    (Materialized views need explicit `GRANT SELECT ON mv_… TO tricklens_ro` after creation.)
-4. Run ETL with `DATABASE_URL=$DATABASE_URL_ADMIN python etl/etl_pipeline.py --target neon --demo`.
-5. Create materialized views (Q10), then after each load:
-   `REFRESH MATERIALIZED VIEW mv_band_prevalence; REFRESH MATERIALIZED VIEW mv_category_counts;`
+4. Run ETL: `python -m etl.etl_pipeline --load --demo --env DATABASE_URL_ADMIN` (direct, non-pooler
+   string; the ETL also creates and refreshes the materialized views from `sql/04_materialized_views.sql`).
+5. After any manual change: `python -m etl.etl_pipeline --refresh --env DATABASE_URL_ADMIN`.
 6. Size check: `SELECT pg_size_pretty(pg_database_size('tricklens'));` — keep well under the free storage cap (~0.5 GB per project at time of writing).
 
 ## 4. Vercel setup
@@ -78,7 +78,8 @@ Also open the site on a phone (NFR6).
 
 ## 8. Data loaded to Neon (demo sample spec)
 
-- ~300 websites stratified across 5 popularity bands (so Q2 has every band).
-- All their terms, best-model (DistilBERT) predictions only.
+- 60 random websites per popularity band (≤ 2,000 sentences each, adult domains skipped) → 257 sites,
+  ≈ 49.7k sentences (D-16). These have `full_coverage = TRUE`; only they count in prevalence.
+- All their terms, best-model predictions only (Rules until Phase 6, then DistilBERT).
 - Full TrickLabel set with **all** model predictions (for model-comparison chart / Q7–Q8).
 - Materialized views + optionally a small `mv_site_summary` for the Sample Sites page.

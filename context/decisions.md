@@ -65,5 +65,32 @@ with dropdowns (also import into Google Sheets); overlap rows are mixed in and u
 labelings independent. Pool provenance (`pool_source`, `kw_matches`) is hidden from annotators.
 Freeze refuses to run with unresolved review rows and never overwrites `tricklabel_v1.csv`.
 
-### D-6 · 2026-12-29 · Proposed — Fix NULL term_type uniqueness
-See open_issues #1–#2. Proposal: `UNIQUE NULLS NOT DISTINCT` + 5 category-level rows. Decide in Phase 3.
+### D-6 · 2026-12-29 · Accepted — Fix NULL term_type uniqueness
+`dim_category` has `UNIQUE NULLS NOT DISTINCT (category_name, term_type)` (PG 15+; local PG 16 and Neon
+support it) and 28 rows: 5 category-level rows (term_type NULL, used by category-only predictions and
+"Not Unfavorable") + 23 type rows. `type_code` (PB1…LG4) is stored so the ETL joins on codes, not long names.
+
+### D-15 · 2026-12-29 · Accepted — Model quality in the warehouse uses the test split only
+`dim_term.label_split` stores train/val/test for labeled terms. `mv_model_quality` (and Q7 later) count
+only `label_split = 'test'`, so the dashboard can never show scores inflated by training data. A fact
+CHECK constraint keeps `is_correct` consistent with `true_label`/`pred_label`.
+
+### D-16 · 2026-12-29 · Accepted — `full_coverage` flag for the Neon demo sample
+Neon gets 60 random sites per popularity band with *all* their sentences (≤ 2,000 sentences per site, adult
+domains skipped) plus every labeled sentence. Sites that only carry labeled sentences get
+`dim_website.full_coverage = FALSE` and are excluded from prevalence (Q2, `mv_band_prevalence`,
+`mv_site_summary`), because a site with 3 of its 400 sentences loaded would distort "% of sites with ≥ 1
+unfavorable term". Demo size: 49.7k sentences, 257 full sites (Top 1K has only 17 eligible).
+
+### D-17 · 2026-12-29 · Accepted — Best model chosen in `app_config`, Rules are the first facts
+OLAP queries and materialized views read `v_fact_best`, which follows `app_config.best_model`. Phase 3 sets it
+to `Rules`; the ETL picks DistilBERT > LR > SVM > NB > Rules automatically from the available prediction
+files (override with `--best-model`). The keyword rule baseline (`src/models_classic.py`) assigns a
+category by keyword priority (specific phrases before generic words such as "fee") and a type code only when
+the keyword names one (e.g. "restocking" → PP10); otherwise the category-level row. Rules and GroundTruth
+have NULL confidence (open issue #10).
+
+### D-18 · 2026-12-29 · Accepted — pgserver for tests and local development
+PostgreSQL is not installed on the dev laptop yet. `pgserver` (pip, bundles PostgreSQL 16.2) runs a real
+throwaway server: the warehouse tests use it (skipped if missing), and `scripts/local_pg.py` runs the ETL
+against it. The SQL is plain PostgreSQL, so a regular PG 16 install or Neon works unchanged.

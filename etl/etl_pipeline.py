@@ -67,9 +67,7 @@ def get_engine(url_env: str = "DATABASE_URL", echo: bool = False) -> Engine:
 def check_connection(engine: Engine) -> dict:
     """Run a trivial query and return server info: version, database, user."""
     with engine.connect() as conn:
-        row = conn.execute(
-            text("SELECT version(), current_database(), current_user")
-        ).one()
+        row = conn.execute(text("SELECT version(), current_database(), current_user")).one()
     return {"version": row[0], "database": row[1], "user": row[2]}
 
 

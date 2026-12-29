@@ -19,8 +19,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src import config  # noqa: E402
 
-CORE = ["pandas", "numpy", "pyarrow", "datasets", "sqlalchemy", "psycopg2", "dotenv",
-        "sklearn", "lime", "matplotlib", "seaborn", "tqdm"]
+CORE = [
+    "pandas",
+    "numpy",
+    "pyarrow",
+    "datasets",
+    "sqlalchemy",
+    "psycopg2",
+    "dotenv",
+    "sklearn",
+    "lime",
+    "matplotlib",
+    "seaborn",
+    "tqdm",
+]
 DL = ["torch", "transformers", "accelerate", "sentence_transformers", "bertopic"]
 
 OK, FAIL, WARN = "[ OK ]", "[FAIL]", "[WARN]"
@@ -75,8 +87,10 @@ def check_database(env_names: list[str]) -> bool:
             continue
         try:
             info = check_connection(get_engine(env))
-            print(f"{OK} {env}: connected to '{info['database']}' as '{info['user']}' "
-                  f"({info['version'].split(',')[0]})")
+            print(
+                f"{OK} {env}: connected to '{info['database']}' as '{info['user']}' "
+                f"({info['version'].split(',')[0]})"
+            )
         except MissingDatabaseURL as exc:
             print(f"{FAIL} {exc}")
             all_ok = False

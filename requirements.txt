@@ -8,6 +8,7 @@ numpy>=1.26,<3
 pyarrow>=14
 datasets>=2.18            # Hugging Face dataset download (ShopTC-100K)
 ftfy>=6.1                 # repairs mojibake (UTF-8 decoded as cp1252) found in ShopTC
+openpyxl>=3.1             # Excel labeling sheets (Phase 2)
 
 # warehouse / ETL
 SQLAlchemy>=2.0,<3

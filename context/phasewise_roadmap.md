@@ -1,0 +1,118 @@
+# Phase-wise Roadmap — TrickLens
+
+> Execution plan derived from project.md §12 and §25. Tick boxes here as work lands and log
+> notable events in [progress.md](progress.md). Phases overlap on purpose.
+> Today's date at creation: **29 Dec 2026** (Phase 0 starts today).
+
+Legend: `FR`/`NFR` = requirement IDs from project.md §9. 👤 = needs a human (accounts, labeling).
+
+---
+
+## Phase 0 — Setup · 29 Dec → 31 Dec 2026
+**Goal:** workspace ready, paper understood.
+- [ ] Create repo skeleton (project.md §24) + `README.md`, `.gitignore`, `.env.example`, `requirements.txt`
+- [ ] `git init`, push to GitHub 👤
+- [ ] Starter Colab notebook that installs libs and connects to `DATABASE_URL`
+- [ ] Install PostgreSQL 16 locally; create DB `tricklens` 👤
+- [ ] Neon free project + DB `tricklens` 👤
+- [ ] Vercel account linked to GitHub 👤
+- [ ] `docs/paper_summary.md` (1 page, own words) 👤 read paper
+- [ ] Screenshot WWW A* rank from CORE portal 👤
+**Exit:** everyone runs starter notebook and connects to Neon.
+
+## Phase 1 — Data understanding + preprocessing · 1 → 7 Jan 2027 · FR1–FR4
+- [ ] Download one ShopTC-100K split; verify columns (`url`, `paragraph`)
+- [ ] `src/data_prep.py`: `load_shoptc`, `clean_text`, `split_and_filter`, `load_tranco`, `assign_popularity_band`, `keyword_filter`, `build_label_pool`
+- [ ] `src/keywords.py` (single keyword list)
+- [ ] Unit tests for `clean_text`, `assign_popularity_band`, `keyword_filter`
+- [ ] EDA notebook `01_eda_preprocessing.ipynb`: sentences/site, length histogram, top words, TLDs, band distribution, keyword hit-rate
+- [ ] Download Tranco list; record list ID + date in README
+- [ ] `docs/labeling_guide.md` with the paper's exact 22 types + examples + negation rules
+- [ ] `data/processed/clean_sample.parquet`, `data/label_pool.csv` (~1,200)
+**Exit:** pool exists with domain + popularity band.
+
+## Phase 2 — Labeling · 5 → 14 Jan 2027 · FR5–FR6
+- [ ] `src/labeling.py`: `export_label_sheet`, `import_labels`, `merge_annotators`, `compute_kappa`, `labeling_report`
+- [ ] Practice round: 20 sentences together 👤
+- [ ] Overlap set: 200 sentences, 2 annotators independently 👤
+- [ ] Remaining ~1,000 split across team 👤
+- [ ] Resolve disagreements; record decisions in labeling guide
+- [ ] Stratified 70/15/15 split (seed 42) → `split` column
+- [ ] Freeze `data/labeled/tricklabel_v1.csv`; `docs/labeling_report.md` (counts, κ)
+**Exit:** every sentence labeled; κ reported.
+
+## Phase 3 — Warehouse + ETL · 8 → 18 Jan 2027 · FR7, FR13
+- [ ] `sql/01_schema.sql` (with fixes from open_issues.md #1–#3)
+- [ ] Seed rows: `dim_popularity` (5 bands), `dim_category` (categories + 22 types + severity), `dim_model`
+- [ ] `etl/etl_pipeline.py` (all functions in project.md §23.3) + CLI flags `--target local|neon --demo`
+- [ ] Load ground truth as model `GroundTruth`
+- [ ] `sql/02_load.sql` SQL equivalents; `etl/etl_log.txt` audit
+- [ ] `sql/03_olap_queries.sql` Q1–Q5 v1 (run on GroundTruth)
+- [ ] Run on local + Neon
+**Exit:** row counts match; OLAP results sensible.
+
+## Phase 4 — Baselines · 12 → 20 Jan 2027 · FR8
+- [ ] `src/models_classic.py`: `rule_baseline`, `build_tfidf`, `train_classic_models`, `cross_validate_models`, `evaluate`, `plot_confusion`
+- [ ] 5-fold stratified CV on train; GridSearch C/alpha
+- [ ] Test-set scores; confusion matrices; PR curves → `report/figures/`
+- [ ] Fill benchmark.md §2 (rows 1–4) + §5
+- [ ] Load baseline predictions on labeled set into facts
+**Exit:** baseline table complete.
+
+## ⭐ Mid-term (50%) · 21 → 28 Jan 2027
+Show Phases 0–4 + 15-paper literature review (project.md §30) + methodology + schema + viva.
+- [ ] Literature review table (8 columns) — ~5 papers per member 👤
+- [ ] Mid-term slides
+
+## Phase 5 — Deep learning + category model · 29 Jan → 10 Feb 2027 · FR8–FR9
+- [ ] `src/models_dl.py`: `tokenize_dataset`, `train_distilbert`, `predict_distilbert`
+- [ ] Binary DistilBERT on Colab T4 (checkpoints to Drive)
+- [ ] Category model: LR + DistilBERT (5 classes)
+- [ ] (opt) free LLM zero-shot with vs without taxonomy
+- [ ] `error_analysis` — 20 errors explained
+- [ ] benchmark.md §2 + §3 v2
+**Exit:** comparison table for binary + category.
+
+## Phase 6 — Scale prediction, topics, explainability · 8 → 20 Feb 2027 · FR10–FR13
+- [ ] `src/analysis.py`: `batch_predict`, `run_topic_model`, `explain_lr`, `explain_lime`, `error_analysis`
+- [ ] Best model on full working sample → `load_facts(is_labeled=False)`
+- [ ] Topic modeling on predicted-unfavorable; cluster × category table
+- [ ] LR top words per category; LIME on 10 examples
+- [ ] OLAP Q1–Q10 + materialized views; RQ4 chart
+- [ ] (opt) India test set (RQ6)
+**Exit:** RQ1–RQ5 answered with numbers + plots.
+
+## Phase 7a — App v1 local · 16 → 23 Feb 2027 · FR14–FR16
+- [ ] `export_lr_to_json` + parity fixture
+- [ ] Next.js app scaffold in `web/` (Tailwind, Recharts)
+- [ ] `lib/splitSentences`, `lib/vectorize`, `lib/scoreSentence`, `lib/db.ts`
+- [ ] Routes: `/api/scan`, `/api/stats`, `/api/sites`, `/api/health`
+- [ ] Pages: Landing, Scanner, Results, Sample Sites, Dashboard, About
+- [ ] Parity test (TS vs Python) passing
+
+## ⭐ Interim (80%) · 24 → 26 Feb 2027 — all experiments + app demo locally
+
+## Phase 7b — Deploy · 27 Feb → 5 Mar 2027 · NFR1, NFR3, NFR6, (FR17 opt)
+- [ ] Neon demo sample + read-only role + MVs (deployment.md)
+- [ ] Vercel deploy; env vars; smoke tests
+- [ ] (opt) DistilBERT ONNX in browser via transformers.js
+- [ ] (opt) `/api/fetch` with SSRF guards
+- [ ] Performance checklist (performance_review.md A3)
+- [ ] 2-minute demo video 👤
+**Exit:** demo works on phone + laptop.
+
+## Phase 8 — Report, polish, viva · 1 → 14 Mar 2027
+- [ ] `TrickLens_Final.ipynb` (problem → data → labeling → warehouse → models → results → OLAP → conclusions → future work)
+- [ ] Final SQL scripts; README (setup, sources, licences, free-tier check date)
+- [ ] (opt) PDF report
+- [ ] Viva practice (project.md §29) 👤
+**Exit:** submission folder complete by **15 Mar 2027**.
+
+## ⭐ Final evaluation · 15 → 22 Mar 2027 — demo + viva
+
+---
+
+## Critical path
+
+`label_pool` → **labeling (human, slowest)** → `tricklabel_v1` → baselines → DistilBERT → batch predict → OLAP/MVs → app dashboard → deploy.
+Schema/ETL and web scaffolding can proceed in parallel with labeling using GroundTruth / dummy data.

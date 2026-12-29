@@ -1,0 +1,35 @@
+# TrickLens 🔍
+
+**An X-ray for the fine print.** TrickLens finds the hidden fees, no-refund rules and auto-renew traps
+buried in shopping websites' Terms & Conditions.
+
+CSS321 – Data Warehousing and Data Mining (Minor Project) · ₹0 cost · Vercel + Neon
+
+## What it does
+
+1. **Labels** a sample of T&C sentences using the base paper's taxonomy (keyword pre-filter + manual labeling).
+2. **Detects** unfavorable financial terms with free models: keyword rules, TF-IDF + NB / LR / SVM, and fine-tuned DistilBERT.
+3. **Classifies** each flagged clause: Purchase & Billing, Post-Purchase, Termination & Account Recovery, Legal.
+4. **Explains** why a clause was flagged (LR coefficients, LIME).
+5. **Stores** terms, websites, popularity ranks and predictions in a **star-schema data warehouse** and answers questions with **OLAP**.
+6. **Demos** it in a web app: paste T&C text and the risky clauses light up.
+
+## Base paper
+
+Tsai, Mangaokar, Zheng, Zheng, Prakash. *Harmful Terms and Where to Find Them: Measuring and Modeling
+Unfavorable Financial Terms and Conditions in Shopping Websites at Scale.* WWW '25 (A\*).
+https://doi.org/10.1145/3696410.3714573
+
+## Data
+
+- [ShopTC-100K](https://huggingface.co/datasets/eltsai/ShopTC-100K) — MIT licence
+- [Tranco](https://tranco-list.eu) top-sites list — list ID and date recorded once downloaded
+
+## Documentation
+
+- [`project.md`](project.md) — full project plan
+- [`context/`](context/README.md) — architecture, system design, contracts, deployment, benchmarks, roadmap, progress
+
+## Status
+
+Phase 0 (setup) — see [`context/progress.md`](context/progress.md).

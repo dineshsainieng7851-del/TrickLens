@@ -9,8 +9,8 @@
 
 - 4 categories + "Not Unfavorable": **Purchase & Billing**, **Post-Purchase**,
   **Termination & Account Recovery**, **Legal**, **Not Unfavorable**.
-- 22 term types (exact names/definitions must be copied from the paper's taxonomy table into
-  `docs/labeling_guide.md` in Phase 1 — **do not invent them**).
+- 23 term types, names exactly as in the paper's Table 2 (text says 22; see D-9), codes PB1–PB6,
+  PP1–PP10, TA1–TA3, LG1–LG4 in `src/taxonomy.py`; definitions in `docs/labeling_guide.md`.
 - Per sentence: `label` ∈ {0,1}; `category` ∈ the 5 values; `term_type` optional.
 - Invariant: `label = 0 ⇔ category = "Not Unfavorable"`.
 
@@ -18,10 +18,11 @@
 
 | Step | Rule |
 |---|---|
-| Load | ShopTC-100K split CSV; expected columns `url`, `paragraph` (verify on download). Optional site sampling by `n_sites`, seed 42 |
-| Clean | Unicode NFKC, strip HTML remnants/entities, collapse whitespace, trim |
-| Filter | Keep 5 ≤ word_count ≤ 120 |
-| Dedupe | Exact duplicates per site, then global (keep first occurrence; record site count if useful) |
+| Load | ShopTC-100K split CSV, columns `url`, `paragraph` (verified). Rows are **paragraphs**. Optional site sampling by `n_sites`, seed 42 |
+| Clean | ftfy (mojibake) → HTML unescape + tag strip → NFKC → straight quotes → drop invisible/control chars → collapse whitespace |
+| Split | `split_sentences()` regex on `.!?` + space + capital/digit/quote, protecting abbreviations (e.g., Inc., U.S.) |
+| Filter | Keep 5 ≤ word_count ≤ 120; keep `is_english()` |
+| Dedupe | Per site (paragraphs, then sentences by `text_hash`). Global dedupe only in the labeling pool (D-10) |
 | Domain | Normalise `url` → registrable domain (lowercase, strip `www.`, scheme, path); `tld` = last label |
 | Tranco | Join on domain → `tranco_rank` (nullable) |
 | Band | `Top 1K` (1–1,000), `1K-10K` (1,001–10,000), `10K-50K` (10,001–50,000), `50K-100K` (50,001–100,000), `Not ranked` (null or >100K) |

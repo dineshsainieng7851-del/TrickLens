@@ -8,7 +8,7 @@
 | Phase | Window | Status |
 |---|---|---|
 | 0 Setup | 29–31 Dec 2026 | 🟡 in progress |
-| 1 Data + preprocessing | 1–7 Jan 2027 | ⚪ not started |
+| 1 Data + preprocessing | 1–7 Jan 2027 | 🟢 done early (29 Dec) — team to review labeling guide |
 | 2 Labeling | 5–14 Jan 2027 | ⚪ |
 | 3 Warehouse + ETL | 8–18 Jan 2027 | ⚪ |
 | 4 Baselines | 12–20 Jan 2027 | ⚪ |
@@ -27,12 +27,19 @@
 | GitHub repo URL | https://github.com/dineshsainieng7851-del/TrickLens (`main`, has 1 initial commit) |
 | Neon project / region | |
 | Vercel URL | |
-| Tranco list ID + date | |
-| ShopTC split used | |
+| Tranco list ID + date | `X8L4N`, created 2026-12-28 (window 2026-11-29 → 2026-12-28) |
+| ShopTC split used | `sanitized_split1.csv` (523,760 rows, 1,979 sites) → 407,266 sentences, 1,967 sites |
 | Free-tier limits checked on | |
 | Team members → roles (A Data & Warehouse / B Mining / C App & Report) | |
 
 ## Log (newest first)
+
+### 2026-12-29 — Phase 1 data + preprocessing
+- Verified the paper (arXiv 2502.01798): Table 2 lists **23** named types (text says 22); best model fine-tuned GPT-4o F1 94.6 / FPR 2.3 (Table 4); 42.06% of sites have ≥1 non-legal unfavorable term (§5.2); authors annotated 489 terms, **no agreement score reported**.
+- Data reality: paragraphs not sentences, 60% duplicate rows, mojibake, non-English text → sentence splitting, ftfy, English filter, per-site dedupe (D-10, D-11).
+- Outputs: `clean_sample.parquet` (407,266 sentences, 1,967 sites, 15.0% keyword candidates), `data/label_pool.csv` (1,200 rows, 636 sites, 200 overlap), 7 EDA figures, `docs/eda_findings.md`, `docs/labeling_guide.md`.
+- Tests: 55 passing. Pipeline runtime ≈ 3.4 min on a laptop.
+- **Team to do:** practice round on the labeling guide (confirm rules 6–7 + severity), then start Phase 2 labeling on 5 Jan.
 
 ### 2026-12-29 — Phase 0 scaffold
 - Repo skeleton per project.md §24; `.gitignore` (data/raw, processed, checkpoints, .env ignored; labeled data + model.json committed), `.gitattributes` (LF), `.env.example`, `pyproject.toml` (pytest/black/ruff).

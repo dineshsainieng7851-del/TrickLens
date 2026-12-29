@@ -15,9 +15,19 @@
 
 ## 1. Reference (base paper, as stated in project.md)
 
-| Model | F1 | FPR | Notes |
-|---|---|---|---|
-| Fine-tuned GPT-4o (Tsai et al., WWW 2025) | 94.6% | 2.3% | Verify exact figures and table number in the paper before citing |
+Verified against arXiv 2502.01798, Table 4 (their test set: 245 validation terms, Table 3).
+
+| Model | Setting | FPR | TPR | F1 | AUC |
+|---|---|---|---|---|---|
+| GPT-4o | fine-tuned, taxonomy prompt (best) | 2.3% | 92.1% | **94.6%** | 91.8% |
+| GPT-3.5-Turbo | fine-tuned, taxonomy prompt | 5.5% | 91.5% | 92.7% | 91.8% |
+| GPT-4o | zero-shot, taxonomy prompt (best zero-shot) | 34.4% | 96.6% | 82.5% | 80.3% |
+| GPT-4o | zero-shot, simple prompt | 58.6% | 72.6% | 61.4% | 56.2% |
+| Llama 3 8B | zero-shot, taxonomy prompt | 48.5% | 86.7% | 71.3% | 69.1% |
+
+Paper prevalence (§5.2): 42.06% (3,471 / 8,251) of English shopping sites have ≥1 non-legal unfavorable term;
+more common on less popular sites (Fig. 4c, no per-band numbers in text). Their annotated set: 489 terms,
+3 annotators, **no agreement statistic reported**.
 
 ## 2. Binary detection — results table (RQ1)
 

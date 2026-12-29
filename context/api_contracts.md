@@ -15,10 +15,19 @@
 | popularity_band | str | `Top 1K` / `1K-10K` / `10K-50K` / `50K-100K` / `Not ranked` |
 | source | str | `ShopTC-100K` / `India` |
 | kw_candidate | bool | |
+| kw_matches | str | `|`-joined matched keyword labels (`src/keywords.py`), empty if none |
 | word_count | int | 5–120 |
+| text_hash | str | blake2b-64 of lowercase text (dedupe / leakage checks) |
+| para_idx, sent_idx | int | row in the raw CSV + sentence position (traceability) |
 
-### `data/label_pool.csv` / label sheets
-`id, text, domain, label, category, type, annotator, notes` (`id` = term_id)
+Corpus is deduplicated **per site**; the same text can appear on several sites (D-10).
+
+### `data/label_pool.csv`
+`term_id, text, domain, tranco_rank, popularity_band, kw_candidate, kw_matches, word_count, pool_source (keyword|random), overlap (bool)`
+
+### Label sheets (Phase 2)
+`id, text, domain, label, category, type, annotator, notes` (`id` = term_id; `type` = code like `PP2`;
+`pool_source` and `kw_matches` hidden from annotators)
 
 ### `data/labeled/tricklabel_v1.csv` (frozen)
 All `clean_sample` columns for the 1,200 rows + `label` (0/1), `category`, `term_type` (nullable),

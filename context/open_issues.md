@@ -17,8 +17,11 @@
 | 10 | Facts | `confidence` for keyword rules and GroundTruth undefined | Rules: 1.0/0.0; GroundTruth: NULL or 1.0 — pick one and document | Open |
 | 11 | Facts | `popularity_id` stored in fact although it's a website attribute → OK (denormalised for fewer joins) but must stay consistent if Tranco list changes | Single Tranco list for whole project; document list ID/date | Open |
 | 12 | Model mismatch | Scanner uses LR (live), Dashboard/Sample Sites use DistilBERT (precomputed) → users may see different verdicts for the same sentence | Label the model on each page; About page explains | Open |
-| 13 | Data | ShopTC column names (`url`, `paragraph`) and the "22 types" list are taken from project.md, not yet verified against the actual dataset/paper | Verify on download (Phase 1) and update docs | Open |
+| 13 | Data | ShopTC column names (`url`, `paragraph`) and the "22 types" list are taken from project.md, not yet verified against the actual dataset/paper | Verified: columns correct; Table 2 has 23 named types → D-9 | ✅ |
 | 14 | Free tiers | Neon storage (~0.5 GB) and Vercel Hobby limits quoted from memory | Re-check pricing pages; record date in README | Open |
 | 15 | Security | Optional `/api/fetch` = SSRF surface | Allow http(s) only, block private/link-local IPs, 5 s timeout, 2 MB cap, no redirects to private IPs | Open |
 | 16 | Splitting | Sentence splitter in TS differs from how ShopTC sentences were split upstream → domain shift at scan time | Test scanner on raw T&C pages; tune regex; note in limitations | Open |
+| 18 | Demo content | Corpus includes some non-shopping and adult domains (inherited from the paper's GPT-4o shopping filter) | Exclude adult/NSFW domains from the Neon demo sample and Sample Sites page (domain blocklist + manual check) | Open |
+| 19 | Popularity | 28% of sites are "Not ranked" in Tranco `X8L4N` because ranks drifted since the paper's crawl | Report this caveat with every RQ4 result; optionally also show results excluding "Not ranked" | Open |
+| 20 | Labeling | Labeling-guide rules 6 (arbitration) and 7 (who pays) and the severity table are proposals | Confirm in the practice round; log rulings in labeling guide §8 | Open |
 | 17 | Negation | "We do **not** charge restocking fees" → likely false positive for TF-IDF models | Include negation examples in labeled set; add a negation note to labeling guide; analyse in error analysis | Open |

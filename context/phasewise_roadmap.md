@@ -23,14 +23,15 @@ Legend: `FR`/`NFR` = requirement IDs from project.md §9. 👤 = needs a human (
 **Exit:** everyone runs starter notebook and connects to Neon.
 
 ## Phase 1 — Data understanding + preprocessing · 1 → 7 Jan 2027 · FR1–FR4
-- [ ] Download one ShopTC-100K split; verify columns (`url`, `paragraph`)
-- [ ] `src/data_prep.py`: `load_shoptc`, `clean_text`, `split_and_filter`, `load_tranco`, `assign_popularity_band`, `keyword_filter`, `build_label_pool`
-- [ ] `src/keywords.py` (single keyword list)
-- [ ] Unit tests for `clean_text`, `assign_popularity_band`, `keyword_filter`
-- [ ] EDA notebook `01_eda_preprocessing.ipynb`: sentences/site, length histogram, top words, TLDs, band distribution, keyword hit-rate
-- [ ] Download Tranco list; record list ID + date in README
-- [ ] `docs/labeling_guide.md` with the paper's exact 22 types + examples + negation rules
-- [ ] `data/processed/clean_sample.parquet`, `data/label_pool.csv` (~1,200)
+- [x] Download one ShopTC-100K split; verify columns (`url`, `paragraph`) — `scripts/download_data.py`
+- [x] `src/data_prep.py`: `load_shoptc`, `clean_text`, `split_and_filter`, `load_tranco`, `assign_popularity_band`, `keyword_filter`, `build_label_pool` (+ `split_sentences`, `is_english`, `add_tranco`, `assign_term_ids`, `prepare_corpus`)
+- [x] `src/keywords.py` (single keyword list), `src/taxonomy.py` (23 types from Table 2)
+- [x] Unit tests for data prep, keywords, taxonomy
+- [x] EDA notebook `01_eda_preprocessing.ipynb` + `report/figures/eda_*.png` + `docs/eda_findings.md`
+- [x] Download Tranco list `X8L4N` (2026-12-28); recorded in constants + README
+- [x] `docs/labeling_guide.md` with the paper's exact type names + examples + decision rules
+- [x] `data/processed/clean_sample.parquet` (407,266 sentences), `data/label_pool.csv` (1,200)
+- [ ] 👤 Team reviews labeling guide rules 6–7 + severity table in the practice round
 **Exit:** pool exists with domain + popularity band.
 
 ## Phase 2 — Labeling · 5 → 14 Jan 2027 · FR5–FR6

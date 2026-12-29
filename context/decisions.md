@@ -34,5 +34,29 @@ Consequence: record the exact versions used for final results (`pip freeze > rep
 Context: raw ShopTC/Tranco files are large and re-downloadable; labeled set is our own work and small.
 Decision: gitignore `data/raw`, `data/processed`, checkpoints; commit `data/labeled/` and `models/*.json`.
 
+### D-9 · 2026-12-29 · Accepted — Keep all 23 term types from Table 2
+Context: paper text says "22 types", Table 2 prints 23 named rows (23rd = catch-all "Other Legal Unfavorable
+Financial Term"). Decision: keep all 23 with codes PB1–PB6, PP1–PP10, TA1–TA3, LG1–LG4 (`src/taxonomy.py`).
+Consequence: `dim_category` gets 23 type rows + category-level rows; mention the discrepancy in the report.
+
+### D-10 · 2026-12-29 · Accepted — Dedupe per site in the corpus, globally only in the labeling pool
+Context: plan said "dedupe per site and global". Global dedupe would delete a template sentence from every site
+but the first, breaking "% of sites with ≥1 unfavorable term". Decision: corpus dedupes per site (`text_hash`
+kept); labeling pool dedupes globally (no double labeling, no train/test leakage).
+
+### D-11 · 2026-12-29 · Accepted — Sentence-split paragraphs; repair mojibake; English-only
+Context: ShopTC rows are paragraphs, contain mojibake and some non-English text. Decision: regex
+`split_sentences()` (simple enough to mirror in TS), `ftfy` for mojibake, straight quotes everywhere,
+stopword/ASCII `is_english()` heuristic (no extra dependency). Consequence: the web app splitter must match.
+
+### D-12 · 2026-12-29 · Accepted — Working sample = all of ShopTC split 1
+Context: plan suggested 500–1,000 sites / 100k–250k sentences. Split 1 gives 1,967 sites / 407k sentences,
+processed in ~3.4 min locally. Decision: use all of split 1 locally (more sites per popularity band for RQ4);
+Neon gets a capped demo subset (D-4). Revisit if DistilBERT batch prediction on Colab is too slow.
+
+### D-13 · 2026-12-29 · Accepted — Random half of the pool drawn from the whole corpus
+Decision: the 600 random sentences are sampled from all sentences (keyword candidates included), not only
+non-candidates, so the random half is an unbiased corpus sample for measuring filter misses and pool bias.
+
 ### D-6 · 2026-12-29 · Proposed — Fix NULL term_type uniqueness
 See open_issues #1–#2. Proposal: `UNIQUE NULLS NOT DISTINCT` + 5 category-level rows. Decide in Phase 3.

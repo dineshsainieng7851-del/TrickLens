@@ -1,0 +1,45 @@
+{
+  "source": "ShopTC-100K sanitized_split1.csv",
+  "n_sites_sampled": null,
+  "tranco_list": {
+    "id": "X8L4N",
+    "date": "2026-12-28"
+  },
+  "seed": 42,
+  "steps": {
+    "paragraphs_in": 523760,
+    "sites_in": 1979,
+    "paragraphs_after_site_dedupe": 207950,
+    "sentences_split": 599090,
+    "sentences_after_length_filter": 539343,
+    "sentences_after_english_filter": 505929,
+    "sentences_after_site_dedupe": 407266,
+    "sites_out": 1967,
+    "unique_texts_global": 316858,
+    "kw_candidates": 61292
+  },
+  "corpus": {
+    "sentences": 407266,
+    "websites": 1967,
+    "kw_candidate_rate": 0.1505,
+    "median_words": 23.0,
+    "sites_per_band": {
+      "10K-50K": 623,
+      "50K-100K": 621,
+      "Not ranked": 558,
+      "1K-10K": 144,
+      "Top 1K": 21
+    }
+  },
+  "pool": {
+    "rows": 1200,
+    "by_source": {
+      "random": 600,
+      "keyword": 600
+    },
+    "overlap": 200,
+    "websites": 636,
+    "kw_candidate_in_random_half": 76
+  },
+  "seconds": 202.7
+}

@@ -10,3 +10,4 @@
 *.jpg binary
 *.parquet binary
 *.pdf binary
+*.xlsx binary

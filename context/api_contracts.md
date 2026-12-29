@@ -29,9 +29,14 @@ Corpus is deduplicated **per site**; the same text can appear on several sites (
 `id, text, domain, label, category, type, annotator, notes` (`id` = term_id; `type` = code like `PP2`;
 `pool_source` and `kw_matches` hidden from annotators)
 
-### `data/labeled/tricklabel_v1.csv` (frozen)
-All `clean_sample` columns for the 1,200 rows + `label` (0/1), `category`, `term_type` (nullable),
-`split` (`train`/`val`/`test`), `pool_source` (`keyword`/`random`), `overlap` (bool).
+### `data/labeled/tricklabel_v1.csv` (frozen, written by `scripts/labeling.py freeze`)
+`term_id, text, domain, tranco_rank, popularity_band, word_count, kw_candidate, pool_source, overlap,
+label (0/1), category, term_type (code e.g. PP2, nullable), role (practice|overlap|single),
+annotators (e.g. DS+PT), resolved_in_review (bool), split (train|val|test)`
+
+### `data/labeling/` (committed)
+`assignment.csv` (term_id, annotator, role) · `sheets/` blank · `filled/` completed sheets ·
+`review.csv` (disagreements + unsure, with `final_*` columns) · `agreement.json` (κ)
 
 ### Predictions CSV (notebooks → ETL)
 `term_id, model_name, pred_label, pred_category, confidence, run_date (YYYY-MM-DD)`

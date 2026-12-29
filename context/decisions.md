@@ -58,5 +58,12 @@ Neon gets a capped demo subset (D-4). Revisit if DistilBERT batch prediction on 
 Decision: the 600 random sentences are sampled from all sentences (keyword candidates included), not only
 non-candidates, so the random half is an unbiased corpus sample for measuring filter misses and pool bias.
 
+### D-14 · 2026-12-29 · Accepted — Two annotators, Excel sheets, unmarked overlap
+Context: team labels with two people (PT, DS). Decision: both label the 200 overlap rows; 980 remaining
+rows split 490/490; 20 practice rows labeled together count as consensus labels. Sheets are Excel files
+with dropdowns (also import into Google Sheets); overlap rows are mixed in and unmarked to keep the two
+labelings independent. Pool provenance (`pool_source`, `kw_matches`) is hidden from annotators.
+Freeze refuses to run with unresolved review rows and never overwrites `tricklabel_v1.csv`.
+
 ### D-6 · 2026-12-29 · Proposed — Fix NULL term_type uniqueness
 See open_issues #1–#2. Proposal: `UNIQUE NULLS NOT DISTINCT` + 5 category-level rows. Decide in Phase 3.

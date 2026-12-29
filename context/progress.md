@@ -9,7 +9,7 @@
 |---|---|---|
 | 0 Setup | 29–31 Dec 2026 | 🟡 in progress |
 | 1 Data + preprocessing | 1–7 Jan 2027 | 🟢 done early (29 Dec) — team to review labeling guide |
-| 2 Labeling | 5–14 Jan 2027 | ⚪ |
+| 2 Labeling | 5–14 Jan 2027 | 🟡 tooling + sheets ready; PT + DS to label |
 | 3 Warehouse + ETL | 8–18 Jan 2027 | ⚪ |
 | 4 Baselines | 12–20 Jan 2027 | ⚪ |
 | ⭐ Mid-term | 21–28 Jan 2027 | ⚪ |
@@ -30,9 +30,15 @@
 | Tranco list ID + date | `X8L4N`, created 2026-12-28 (window 2026-11-29 → 2026-12-28) |
 | ShopTC split used | `sanitized_split1.csv` (523,760 rows, 1,979 sites) → 407,266 sentences, 1,967 sites |
 | Free-tier limits checked on | |
-| Team members → roles (A Data & Warehouse / B Mining / C App & Report) | |
+| Team members → roles (A Data & Warehouse / B Mining / C App & Report) | Annotators: PT (Pranjal Tyagi), DS (Dinesh Saini); roles TBD |
 
 ## Log (newest first)
+
+### 2026-12-29 — Phase 2 labeling tooling
+- `src/labeling.py` (assign, normalise/validate, kappa, review, splits, freeze), `src/label_sheet.py` (Excel sheets: dropdowns, Guide tab, red rows on contradictions), CLI `scripts/labeling.py sheets|check|review|freeze`.
+- Two annotators (PT, DS): 20 practice rows together, 200 overlap rows each, 490 own each → 690 per person. Overlap rows mixed in and unmarked.
+- Tests: 68 passing, including a simulated end-to-end run (fill → check → review → resolve → freeze).
+- **Waiting on PT + DS:** practice round, labeling (~3 h each), review, freeze. See `docs/labeling_instructions.md`.
 
 ### 2026-12-29 — Phase 1 data + preprocessing
 - Verified the paper (arXiv 2502.01798): Table 2 lists **23** named types (text says 22); best model fine-tuned GPT-4o F1 94.6 / FPR 2.3 (Table 4); 42.06% of sites have ≥1 non-legal unfavorable term (§5.2); authors annotated 489 terms, **no agreement score reported**.

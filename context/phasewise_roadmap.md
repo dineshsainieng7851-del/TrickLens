@@ -35,13 +35,15 @@ Legend: `FR`/`NFR` = requirement IDs from project.md §9. 👤 = needs a human (
 **Exit:** pool exists with domain + popularity band.
 
 ## Phase 2 — Labeling · 5 → 14 Jan 2027 · FR5–FR6
-- [ ] `src/labeling.py`: `export_label_sheet`, `import_labels`, `merge_annotators`, `compute_kappa`, `labeling_report`
-- [ ] Practice round: 20 sentences together 👤
-- [ ] Overlap set: 200 sentences, 2 annotators independently 👤
-- [ ] Remaining ~1,000 split across team 👤
-- [ ] Resolve disagreements; record decisions in labeling guide
-- [ ] Stratified 70/15/15 split (seed 42) → `split` column
-- [ ] Freeze `data/labeled/tricklabel_v1.csv`; `docs/labeling_report.md` (counts, κ)
+- [x] `src/labeling.py`: `export_label_sheet`, `import_labels`, `merge_annotators`, `compute_kappa`, `labeling_report` (+ `assign_annotators`, `build_review`, `apply_review`, `make_splits`, `finalize_labels`)
+- [x] Excel sheets with dropdowns + Guide tab (`src/label_sheet.py`); CLI `scripts/labeling.py sheets|check|review|freeze`
+- [x] Sheets generated for PT + DS (690 each) + 20-row practice sheet; `docs/labeling_instructions.md`
+- [x] Stratified 70/15/15 split (seed 42) → `split` column (built into `freeze`)
+- [ ] Practice round: 20 sentences together; settle guide rules 6–7 + severity 👤
+- [ ] Overlap set: 200 sentences, PT and DS independently 👤
+- [ ] Remaining 980 split PT/DS (490 each) 👤
+- [ ] `review` → resolve `review.csv` together 👤
+- [ ] `freeze` → `data/labeled/tricklabel_v1.csv` + `docs/labeling_report.md`; κ into benchmark.md
 **Exit:** every sentence labeled; κ reported.
 
 ## Phase 3 — Warehouse + ETL · 8 → 18 Jan 2027 · FR7, FR13

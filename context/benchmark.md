@@ -53,7 +53,9 @@ more common on less popular sites (Fig. 4c, no per-band numbers in text). Their 
 
 | Set | n | Agreement % (label) | κ (label) | Agreement % (category) | κ (category) |
 |---|---|---|---|---|---|
-| Overlap A vs B | 200 | | | | |
+| Overlap PT vs DS | 200 | | | | |
+
+Source: `data/labeling/agreement.json` (from `python scripts/labeling.py review`).
 
 Interpretation guide (Landis & Koch): <0.20 slight, 0.21–0.40 fair, 0.41–0.60 moderate,
 0.61–0.80 substantial, >0.80 almost perfect. Target ≥ 0.6.

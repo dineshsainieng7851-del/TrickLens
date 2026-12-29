@@ -25,5 +25,14 @@ Context: Neon free storage ~0.5 GB. Decision: local Postgres holds full working 
 Context: positives are rare. Decision: ~600 keyword + ~600 random, 200-row overlap for κ.
 Consequence: pool bias for the keyword baseline (open_issues #5) — report random-only subset metrics.
 
+### D-7 · 2026-12-29 · Accepted — Split requirements; minimum-version pins
+Context: Colab ships its own torch/CUDA; exact pins would force heavy reinstalls there. Decision:
+`requirements.txt` (core, `>=` with major caps), `requirements-dl.txt` (GPU phases), `requirements-dev.txt`.
+Consequence: record the exact versions used for final results (`pip freeze > report/env_freeze.txt`) in Phase 8.
+
+### D-8 · 2026-12-29 · Accepted — Commit labeled data and model.json, not raw data
+Context: raw ShopTC/Tranco files are large and re-downloadable; labeled set is our own work and small.
+Decision: gitignore `data/raw`, `data/processed`, checkpoints; commit `data/labeled/` and `models/*.json`.
+
 ### D-6 · 2026-12-29 · Proposed — Fix NULL term_type uniqueness
 See open_issues #1–#2. Proposal: `UNIQUE NULLS NOT DISTINCT` + 5 category-level rows. Decide in Phase 3.

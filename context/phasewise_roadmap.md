@@ -10,9 +10,11 @@ Legend: `FR`/`NFR` = requirement IDs from project.md §9. 👤 = needs a human (
 
 ## Phase 0 — Setup · 29 Dec → 31 Dec 2026
 **Goal:** workspace ready, paper understood.
-- [ ] Create repo skeleton (project.md §24) + `README.md`, `.gitignore`, `.env.example`, `requirements.txt`
-- [ ] `git init`, push to GitHub 👤
-- [ ] Starter Colab notebook that installs libs and connects to `DATABASE_URL`
+- [x] Create repo skeleton (project.md §24) + `README.md`, `.gitignore`, `.env.example`, `requirements.txt`
+- [x] `git init`, push to GitHub
+- [x] Starter Colab notebook that installs libs and connects to `DATABASE_URL` (`notebooks/00_setup.ipynb`)
+- [x] `src/config.py`, `src/constants.py`, `etl.get_engine()`, `scripts/check_setup.py`, unit tests
+- [x] `docs/setup_guide.md` (manual steps) + `docs/paper_summary.md` template
 - [ ] Install PostgreSQL 16 locally; create DB `tricklens` 👤
 - [ ] Neon free project + DB `tricklens` 👤
 - [ ] Vercel account linked to GitHub 👤

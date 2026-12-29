@@ -34,6 +34,15 @@
 
 ## Log (newest first)
 
+### 2026-12-29 — Phase 0 scaffold
+- Repo skeleton per project.md §24; `.gitignore` (data/raw, processed, checkpoints, .env ignored; labeled data + model.json committed), `.gitattributes` (LF), `.env.example`, `pyproject.toml` (pytest/black/ruff).
+- Requirements split: `requirements.txt` (core), `requirements-dl.txt` (Colab GPU phases), `requirements-dev.txt`.
+- Code: `src/config.py` (paths, SEED=42, `set_seed`, `load_env`), `src/constants.py` (categories, bands, models — exact strings), `etl/etl_pipeline.py` (`get_engine`, `check_connection`, `--check` CLI), `scripts/check_setup.py`.
+- Tests: constants, config, ETL connection helpers.
+- `notebooks/00_setup.ipynb` (Colab + local; reads `DATABASE_URL` from Colab Secrets).
+- Docs: `docs/setup_guide.md`, `docs/paper_summary.md` (template — team fills after reading paper).
+- **Still manual (team):** install local PostgreSQL 16, create Neon project, Vercel account, read paper + fill summary, CORE A* screenshot → `report/figures/core_rank_www.png`.
+
 ### 2026-12-29
 - Analysed `project.md`; created `context/` docs (architecture, system design, deployment, benchmark,
   performance review, roadmap, contracts, conventions, decisions, open issues, progress).

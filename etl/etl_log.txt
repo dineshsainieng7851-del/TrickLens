@@ -1,0 +1,22 @@
+=== ETL run 2026-12-29 20:05:26 target=127.0.0.1 demo=False best_model=Rules seconds=62.8
+  dim_category                   28
+  dim_model                       6
+  dim_popularity                  5
+  dim_date                        1
+  dim_website                 1,967
+  fact_term_detection       407,266
+  dim_term                  407,266
+  facts Rules        inserted=407,266 already_present=0 rejected=0 
+  database size: 186 MB
+
+=== ETL run 2026-12-29 20:05:54 target=127.0.0.1 demo=False best_model=Rules seconds=24.9
+  dim_category                   28
+  dim_model                       6
+  dim_popularity                  5
+  dim_date                        1
+  dim_website                 1,967
+  fact_term_detection       407,266
+  dim_term                  407,266
+  facts Rules        inserted=0 already_present=407,266 rejected=0 
+  database size: 186 MB
+

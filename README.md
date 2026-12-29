@@ -25,6 +25,44 @@ https://doi.org/10.1145/3696410.3714573
 - [ShopTC-100K](https://huggingface.co/datasets/eltsai/ShopTC-100K) — MIT licence
 - [Tranco](https://tranco-list.eu) top-sites list — list ID and date recorded once downloaded
 
+## Quick start
+
+```powershell
+python -m venv .venv
+```
+```powershell
+.venv\Scripts\Activate.ps1
+```
+```powershell
+pip install -r requirements-dev.txt
+```
+```powershell
+copy .env.example .env
+```
+```powershell
+python scripts/check_setup.py
+```
+
+Full instructions (PostgreSQL, Neon, Colab, Vercel): [`docs/setup_guide.md`](docs/setup_guide.md).
+On Colab, open [`notebooks/00_setup.ipynb`](notebooks/00_setup.ipynb).
+
+## Repository layout
+
+```
+docs/        paper summary, setup guide, labeling guide (Phase 1)
+data/        raw/ and processed/ (not committed), labeled/ (committed)
+notebooks/   numbered notebooks, one per phase
+src/         config, constants, data prep, labeling, models, analysis
+etl/         ETL pipeline into the PostgreSQL star schema
+sql/         schema, load and OLAP scripts
+models/      exported model.json (large checkpoints not committed)
+web/         Next.js app for Vercel (Phase 7)
+scripts/     helper scripts (setup check)
+tests/       pytest unit tests
+report/      figures and report material
+context/     design docs, roadmap and progress
+```
+
 ## Documentation
 
 - [`project.md`](project.md) — full project plan

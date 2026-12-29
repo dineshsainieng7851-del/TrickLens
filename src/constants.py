@@ -62,6 +62,10 @@ GROUND_TRUTH = "GroundTruth"
 BEST_MODEL = "DistilBERT"  # model whose predictions drive prevalence OLAP
 
 
+# ---- Tranco list (pinned for reproducibility; cite id + date in the report) ----
+TRANCO_LIST_ID = "X8L4N"  # daily list created 2026-12-28 (window 2026-11-29 .. 2026-12-28)
+TRANCO_LIST_DATE = "2026-12-28"
+
 # ---- Data sources / markets ----
 SOURCE_SHOPTC = "ShopTC-100K"
 SOURCE_INDIA = "India"

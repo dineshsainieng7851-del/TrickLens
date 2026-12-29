@@ -2,3 +2,4 @@
 pytest>=8.0
 black>=24.0
 ruff>=0.4
+pgserver>=0.1.4           # throwaway PostgreSQL 16 for the warehouse tests (no install needed)

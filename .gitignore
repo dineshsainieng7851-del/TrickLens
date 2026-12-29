@@ -1,0 +1,47 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Data (large / downloaded; see README for how to get it) ---
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+# labeled data IS committed (small, our own work)
+
+# --- Models / checkpoints (large) ---
+models/*
+!models/.gitkeep
+!models/*.json
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+*.onnx
+
+# --- ETL runtime ---
+etl/etl_log.txt
+
+# --- Web (Next.js) ---
+web/node_modules/
+web/.next/
+web/out/
+web/.vercel/
+node_modules/
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

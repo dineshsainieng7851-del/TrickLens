@@ -1,0 +1,9 @@
+# Deep learning + topic modeling (Phase 5-6). Run on Google Colab (free T4 GPU).
+# Colab already ships torch; install the rest with:  pip install -r requirements-dl.txt
+torch>=2.2
+transformers>=4.40
+accelerate>=0.30
+sentence-transformers>=2.7
+bertopic>=0.16
+# optional: ONNX export for in-browser inference (Phase 7)
+# optimum[onnxruntime]>=1.19

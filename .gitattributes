@@ -1,0 +1,12 @@
+# Normalise line endings in the repo (LF), regardless of OS
+* text=auto eol=lf
+
+# Windows scripts keep CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+
+# Binary
+*.png binary
+*.jpg binary
+*.parquet binary
+*.pdf binary

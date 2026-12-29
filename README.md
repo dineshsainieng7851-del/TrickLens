@@ -79,5 +79,7 @@ context/     design docs, roadmap and progress
 
 ## Status
 
-Phase 1 (data + preprocessing) done; Phase 2 (labeling) next — see [`context/progress.md`](context/progress.md).
+Phase 1 (data + preprocessing) done; Phase 2 (labeling) in progress — sheets are in
+[`data/labeling/sheets/`](data/labeling/sheets/), how-to in [`docs/labeling_instructions.md`](docs/labeling_instructions.md).
+See [`context/progress.md`](context/progress.md).
 EDA results: [`docs/eda_findings.md`](docs/eda_findings.md). Labeling rules: [`docs/labeling_guide.md`](docs/labeling_guide.md).

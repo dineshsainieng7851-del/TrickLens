@@ -131,10 +131,14 @@ Category severity = highest type severity in it. Values live in `src/taxonomy.py
 
 ## 7. Process (Phase 2)
 
+Step-by-step commands: [`labeling_instructions.md`](labeling_instructions.md). Annotators: PT and DS
+(both label the 200 overlap rows).
+
+
 1. **Practice round:** label 20 sentences from `data/label_pool.csv` together; settle rules 6–7.
 2. **Overlap set:** the 200 rows with `overlap = True` are labeled by **two** people independently
    (no discussion) → Cohen's kappa for `label` and for `category`.
-3. **Rest:** remaining ~1,000 rows split across the team.
+3. **Rest:** remaining 980 rows split between PT and DS (490 each).
 4. **Disagreements and `unsure` rows:** resolved together; record new rules in §8.
 5. **Freeze** as `data/labeled/tricklabel_v1.csv`. Test labels never change after training starts.
 

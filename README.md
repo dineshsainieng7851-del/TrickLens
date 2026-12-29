@@ -23,7 +23,16 @@ https://doi.org/10.1145/3696410.3714573
 ## Data
 
 - [ShopTC-100K](https://huggingface.co/datasets/eltsai/ShopTC-100K) — MIT licence
-- [Tranco](https://tranco-list.eu) top-sites list — list ID and date recorded once downloaded
+- [Tranco](https://tranco-list.eu) top-sites list — list **`X8L4N`**, created 2026-12-28 (Le Pochat et al., NDSS 2019)
+
+Get the data and build the cleaned corpus + labeling pool (≈4 min):
+
+```powershell
+python scripts/download_data.py
+```
+```powershell
+python scripts/run_data_prep.py
+```
 
 ## Quick start
 
@@ -70,4 +79,5 @@ context/     design docs, roadmap and progress
 
 ## Status
 
-Phase 0 (setup) — see [`context/progress.md`](context/progress.md).
+Phase 1 (data + preprocessing) done; Phase 2 (labeling) next — see [`context/progress.md`](context/progress.md).
+EDA results: [`docs/eda_findings.md`](docs/eda_findings.md). Labeling rules: [`docs/labeling_guide.md`](docs/labeling_guide.md).
